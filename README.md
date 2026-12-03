@@ -4,8 +4,6 @@
 
 SITEGUARD AI is an AI-powered construction site safety monitoring platform built for **LaunchPad Hacks 2026**. It converts construction site video footage into structured PPE compliance checks, restricted-zone intrusion alerts, session worker tracking, safety analytics, and downloadable PDF/CSV compliance reports.
 
----
-
 ## Features
 
 - **AI Video Monitoring** — Upload MP4/AVI/MOV/WebM/JPG/PNG footage, tune confidence thresholds, track real-time frame progress over WebSockets, inspect bounding boxes, and download annotated video output.
@@ -16,8 +14,6 @@ SITEGUARD AI is an AI-powered construction site safety monitoring platform built
 - **Safety Analytics & Compliance Reports** — Filter metrics by site/date, export CSV violation logs, and generate downloadable PDF compliance reports.
 - **3D Site Twin** — Interactive three.js visualization of the monitored site, zones, workers, and live hazard state.
 - **Strict Real vs. Demo Mode Separation** — Real Analysis metrics and Demo Mode sample records are kept strictly isolated.
-
----
 
 ## Tech Stack
 
@@ -30,8 +26,6 @@ SITEGUARD AI is an AI-powered construction site safety monitoring platform built
 | AI | Google Gemini (`@google/genai`) for hazard explanations |
 | Reports | PDFKit (PDF), CSV exports |
 | Storage | Multer uploads, local session/evidence storage |
-
----
 
 ## Quick Start
 
@@ -68,8 +62,6 @@ Copy `.env.example` to `.env` and configure:
 
 No API key or Python backend required — use **Demo Mode** to explore the bundled sample footage (`sample-data/`) and pre-generated records.
 
----
-
 ## Python FastAPI + Ultralytics YOLO Backend
 
 For real computer-vision analysis on uploaded footage:
@@ -85,8 +77,6 @@ uvicorn app.main:app --reload --port 8000
 Interactive Swagger docs: `http://localhost:8000/docs`.
 
 See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and class mappings, and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for Vercel + Render deployment instructions.
-
----
 
 ## Project Structure
 
@@ -106,8 +96,6 @@ See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and clas
 ├── docs/                   # Model setup & deployment guides
 └── metadata.json           # App metadata
 ```
-
----
 
 ## API Overview
 
@@ -134,8 +122,6 @@ See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and clas
 | `/api/reports/download/:reportId` | GET | Download report |
 | `/api/sessions` | GET | Past analysis sessions |
 
----
-
 ## NPM Scripts
 
 | Script | Description |
@@ -145,8 +131,6 @@ See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and clas
 | `npm start` | Start production server |
 | `npm run preview` | Preview production build |
 | `npm run lint` | TypeScript typecheck (`tsc --noEmit`) |
-
----
 
 ## Prototype Disclaimers
 
