@@ -1,0 +1,8 @@
+{
+  "name": "SITEGUARD AI",
+  "description": "AI-powered construction site safety monitoring platform for PPE compliance, restricted-zone detection, worker tracking, and compliance reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

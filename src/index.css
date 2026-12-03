@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "Geist", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --bg-midnight: #0B0D11;
+    --surface-midnight: #11141B;
+    --surface-elevated: #161A23;
+    --bg-paper: #F6F5F1;
+    --surface-paper: #FFFFFF;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-paper: #E5E3DC;
+
+    --accent-volt: #C8FF45;
+    --accent-mint: #D9F3F0;
+    --accent-mint-ink: #5EEAD4;
+    --accent-amber: #F59E0B;
+    --accent-coral: #FF4F5E;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #0B0D11;
+    color: #F4F5F7;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.spatial-surface {
+  background-color: #11141B;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.spatial-surface-recessed {
+  background-color: #0E1016;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+}
+
+.editorial-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E3DC;
+  border-radius: 16px;
+  color: #11141B;
+}
+
+.editorial-paper {
+  background-color: #F6F5F1;
+  color: #11141B;
+}
+
+.subtle-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.paper-dot-grid {
+  background-image: radial-gradient(rgba(17, 20, 27, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep-arm {
+  transform-origin: center;
+  animation: radar-spin 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .radar-sweep-arm {
+    animation: none !important;
+    display: none;
+  }
+}

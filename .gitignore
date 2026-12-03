@@ -1,0 +1,13 @@
+node_modules/
+dist/
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep
+data/siteguard_db.json
+data/evidence/*
+backend/.venv/
+backend/__pycache__/
+backend/*.db
+.env
+*.log
