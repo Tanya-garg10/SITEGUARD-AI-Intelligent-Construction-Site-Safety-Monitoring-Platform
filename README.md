@@ -1,21 +1,21 @@
 # SITEGUARD AI
 
-**See Hazards Before They Become Accidents.**
+**Hazards ko accidents banne se pehle dekho.**
 
-SITEGUARD AI is an AI-powered construction site safety monitoring platform built for **LaunchPad Hacks 2026**. It converts construction site video footage into structured PPE compliance checks, restricted-zone intrusion alerts, session worker tracking, safety analytics, and downloadable PDF/CSV compliance reports.
+SITEGUARD AI ek AI-powered construction site safety monitoring platform hai, jo **LaunchPad Hacks 2026** ke liye banaya gaya hai. Ye construction site ki video footage ko analyze karke PPE compliance checks, restricted-zone intrusion alerts, worker tracking, safety analytics, aur downloadable PDF/CSV compliance reports generate karta hai.
 
 ---
 
 ## Features
 
-- **AI Video Monitoring** — Upload MP4/AVI/MOV/WebM/JPG/PNG footage, tune confidence thresholds, track real-time frame progress over WebSockets, inspect bounding boxes, and download annotated video output.
-- **PPE Association Engine** — Associates detected `helmet` and `safety_vest` objects to each `person` bounding box using head and torso geometry while filtering low-confidence predictions.
-- **Restricted Zone Polygons** — Draw multi-vertex exclusion zones on site camera views and evaluate worker entry using center-bottom ground-contact coordinates (`ray-casting` point-in-polygon).
-- **Worker Monitoring** — Displays session-scoped visual tracking IDs (`TRK-*`), PPE compliance state, and violation counts without claiming personal identity recognition.
-- **Hazard Center** — Triage alerts (`New` → `Acknowledged` → `Resolved`) with captured evidence frames and optional Gemini hazard summaries.
-- **Safety Analytics & Compliance Reports** — Filter metrics by site/date, export CSV violation logs, and generate downloadable PDF compliance reports.
-- **3D Site Twin** — Interactive three.js visualization of the monitored site, zones, workers, and live hazard state.
-- **Strict Real vs. Demo Mode Separation** — Real Analysis metrics and Demo Mode sample records are kept strictly isolated.
+- **AI Video Monitoring** — MP4/AVI/MOV/WebM/JPG/PNG footage upload karo, confidence thresholds tune karo, WebSockets ke through real-time frame progress dekho, bounding boxes inspect karo, aur annotated video download karo.
+- **PPE Association Engine** — Detect kiye gaye `helmet` aur `safety_vest` objects ko head aur torso geometry ke through har `person` bounding box se jodta hai, low-confidence predictions filter karta hai.
+- **Restricted Zone Polygons** — Site camera views pe multi-vertex exclusion zones draw karo aur center-bottom ground-contact coordinates (`ray-casting` point-in-polygon) se worker entry detect karo.
+- **Worker Monitoring** — Session-scoped visual tracking IDs (`TRK-*`), PPE compliance state, aur violation counts dikhata hai — personal identity recognition claim nahi karta.
+- **Hazard Center** — Alerts ko triage karo (`New` → `Acknowledged` → `Resolved`) captured evidence frames aur optional Gemini hazard summaries ke saath.
+- **Safety Analytics & Compliance Reports** — Site/date ke hisaab se metrics filter karo, CSV violation logs export karo, aur downloadable PDF compliance reports generate karo.
+- **3D Site Twin** — Three.js se interactive 3D visualization of monitored site, zones, workers, aur live hazard state.
+- **Strict Real vs. Demo Mode Separation** — Real Analysis metrics aur Demo Mode sample records strictly isolated hain.
 
 ---
 
@@ -27,7 +27,7 @@ SITEGUARD AI is an AI-powered construction site safety monitoring platform built
 | Visualization | Three.js (3D site twin), Recharts (analytics), Motion (animations) |
 | Server | Node.js + Express + `ws` WebSockets (`server.ts`) |
 | Vision Backend | Python FastAPI + Ultralytics YOLO (`backend/`) |
-| AI | Google Gemini (`@google/genai`) for hazard explanations |
+| AI | Google Gemini (`@google/genai`) hazard explanations ke liye |
 | Reports | PDFKit (PDF), CSV exports |
 | Storage | Multer uploads, local session/evidence storage |
 
@@ -35,44 +35,44 @@ SITEGUARD AI is an AI-powered construction site safety monitoring platform built
 
 ## Quick Start
 
-### Prerequisites
+### Requirements
 
-- Node.js 20+ (project uses `tsx` to run TypeScript directly)
-- Python 3.10+ (only needed for the YOLO vision backend)
-- Optional: a Gemini API key for AI hazard summaries
+- Node.js 20+ (project `tsx` use karta hai TypeScript directly run karne ke liye)
+- Python 3.10+ (sirf YOLO vision backend ke liye chahiye)
+- Optional: Gemini API key AI hazard summaries ke liye
 
-### 1. Install & run the full-stack app
+### Step 1 — App install karke run karo
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Browser mein kholo: `http://localhost:3000`
 
-### 2. Environment variables
+### Step 2 — Environment variables
 
-Copy `.env.example` to `.env` and configure:
+`.env.example` ko copy karke `.env` banao aur configure karo:
 
 | Variable | Description |
 |---|---|
-| `GEMINI_API_KEY` | Gemini API key for hazard summaries (optional — Demo Mode works without it) |
-| `APP_URL` | Public URL of the deployed app |
+| `GEMINI_API_KEY` | Gemini API key hazard summaries ke liye (optional — bina iske bhi Demo Mode chalega) |
+| `APP_URL` | Deployed app ka public URL |
 | `MAX_UPLOAD_MB` | Max video upload size (default `150`) |
 | `CONFIDENCE_THRESHOLD` | Detection confidence threshold (default `0.55`) |
-| `YOLO_PPE_MODEL_PATH` | Path to custom PPE weights (default `./models/ppe_yolov8m.pt`) |
+| `YOLO_PPE_MODEL_PATH` | Custom PPE weights ka path (default `./models/ppe_yolov8m.pt`) |
 | `YOLO_CONFIDENCE` | YOLO confidence threshold |
 | `CORS_ORIGINS` | Allowed CORS origins |
 
-### 3. Demo Mode
+### Step 3 — Demo Mode
 
-No API key or Python backend required — use **Demo Mode** to explore the bundled sample footage (`sample-data/`) and pre-generated records.
+Koi API key ya Python backend nahi chahiye — **Demo Mode** use karke bundled sample footage (`sample-data/`) aur pre-generated records explore karo.
 
 ---
 
 ## Python FastAPI + Ultralytics YOLO Backend
 
-For real computer-vision analysis on uploaded footage:
+Real computer-vision analysis uploaded footage pe chalane ke liye:
 
 ```bash
 cd backend
@@ -82,9 +82,9 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-Interactive Swagger docs: `http://localhost:8000/docs`.
+Interactive Swagger docs: `http://localhost:8000/docs`
 
-See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and class mappings, and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for Vercel + Render deployment instructions.
+Custom PPE weights aur class mappings ke liye [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) dekho, aur Vercel + Render deployment ke liye [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ---
 
@@ -114,9 +114,9 @@ See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and clas
 | Endpoint | Method | Description |
 |---|---|---|
 | `/api/health` | GET | Server health check |
-| `/api/analyze/upload` | POST | Upload video/image for analysis |
-| `/api/analyze/use-sample` | POST | Start analysis on bundled sample footage |
-| `/api/analyze/start` | POST | Start an analysis session |
+| `/api/analyze/upload` | POST | Analysis ke liye video/image upload |
+| `/api/analyze/use-sample` | POST | Bundled sample footage pe analysis start |
+| `/api/analyze/start` | POST | Analysis session start |
 | `/api/analyze/status/:sessionId` | GET | Session progress |
 | `/api/analyze/results/:sessionId` | GET | Detected events & metrics |
 | `/api/analyze/video/:sessionId` | GET | Annotated output video |
@@ -124,14 +124,14 @@ See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and clas
 | `/ws` | WebSocket | Real-time analysis frame stream |
 | `/api/dashboard/overview` | GET | Aggregated dashboard metrics |
 | `/api/dashboard/analytics` | GET | Analytics time-series |
-| `/api/alerts` | GET / PATCH | List & triage alerts |
+| `/api/alerts` | GET / PATCH | Alerts list & triage |
 | `/api/alerts/:alertId/explain` | POST | Gemini hazard explanation |
 | `/api/workers` | GET | Tracked workers |
-| `/api/sites` | GET / POST | Manage sites |
+| `/api/sites` | GET / POST | Sites manage karo |
 | `/api/zones` | GET / POST / DELETE | Restricted zone polygons |
-| `/api/reports` | GET | List reports |
-| `/api/reports/generate` | POST | Generate PDF/CSV report |
-| `/api/reports/download/:reportId` | GET | Download report |
+| `/api/reports` | GET | Reports list |
+| `/api/reports/generate` | POST | PDF/CSV report generate |
+| `/api/reports/download/:reportId` | GET | Report download |
 | `/api/sessions` | GET | Past analysis sessions |
 
 ---
@@ -140,16 +140,16 @@ See [`docs/MODEL_SETUP.md`](docs/MODEL_SETUP.md) for custom PPE weights and clas
 
 | Script | Description |
 |---|---|
-| `npm run dev` | Start dev server (`tsx server.ts`) on port 3000 |
+| `npm run dev` | Dev server start (`tsx server.ts`) port 3000 pe |
 | `npm run build` | Production Vite build |
-| `npm start` | Start production server |
-| `npm run preview` | Preview production build |
+| `npm start` | Production server start |
+| `npm run preview` | Production build preview |
 | `npm run lint` | TypeScript typecheck (`tsc --noEmit`) |
 
 ---
 
-## Prototype Disclaimers
+## Important Disclaimers
 
-- The Risk Intelligence Score (missing helmet: 30 pts, missing vest: 20 pts, restricted-zone entry: 40 pts, simultaneous violations: +15 pts) is a prototype prioritization heuristic, **not** a scientifically validated accident prediction model.
-- Automated visual monitoring **assists** safety supervisors and does not guarantee accident prevention.
-- Worker tracking uses session-scoped visual IDs only — it is not personal identity recognition.
+- Risk Intelligence Score (missing helmet: 30 pts, missing vest: 20 pts, restricted-zone entry: 40 pts, simultaneous violations: +15 pts) ek **prototype prioritization heuristic** hai — scientifically validated accident prediction model **nahi** hai.
+- Automated visual monitoring safety supervisors ki **madad** karta hai, accident prevention guarantee nahi karta.
+- Worker tracking sirf session-scoped visual IDs use karta hai — personal identity recognition **nahi** hai.
