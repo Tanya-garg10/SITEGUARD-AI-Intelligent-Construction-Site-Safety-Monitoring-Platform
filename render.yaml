@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: siteguard-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "150"
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.55"
+      - key: APP_URL
+        sync: false
