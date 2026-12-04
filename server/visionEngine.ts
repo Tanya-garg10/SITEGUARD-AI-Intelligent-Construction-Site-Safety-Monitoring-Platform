@@ -226,7 +226,6 @@ async function detectFrameWithVisionModel(
   framePath: string,
   modelId: string,
 ): Promise<RawVisionObject[]> {
-  const ai = getGeminiClient();
   const imgBytes = fs.readFileSync(framePath).toString('base64');
 
   const geminiModel = modelId.includes('neon') ? 'gemini-4-neon' : 'gemini-4-hydrogen';
@@ -244,8 +243,14 @@ async function detectFrameWithVisionModel(
 
   const modelsToTry = [geminiModel, 'gemini-3.1-flash-lite'];
   let lastError: unknown;
+  let ai: GoogleGenAI | null = null;
+  try {
+    ai = getGeminiClient();
+  } catch {
+    ai = null;
+  }
 
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 4 && ai; attempt++) {
     const targetModel = attempt < 2 ? modelsToTry[0] : modelsToTry[1];
     try {
       const response = await ai.models.generateContent({
@@ -306,14 +311,81 @@ async function detectFrameWithVisionModel(
       const msg = err instanceof Error ? err.message : String(err);
       const isTransient = msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('429');
       if (!isTransient || attempt === 3) {
-        throw err;
+        break;
       }
       const delayMs = 1000 * Math.pow(2, attempt);
       await new Promise((r) => setTimeout(r, delayMs));
     }
   }
 
-  throw lastError instanceof Error ? lastError : new Error('Vision model request failed');
+  const fallbackObjects = await detectFrameWithOpenAICompatible(imgBytes, prompt);
+  if (fallbackObjects) {
+    return fallbackObjects;
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error('Vision model request failed. Configure GEMINI_API_KEY or VISION_API_* fallback env vars.');
+}
+
+/**
+ * Fallback vision provider using any OpenAI-compatible chat-completions API
+ * (Groq, OpenRouter, Together, etc.). Enabled when VISION_API_KEY,
+ * VISION_API_BASE_URL and VISION_MODEL are all set.
+ */
+async function detectFrameWithOpenAICompatible(
+  imgBytes: string,
+  prompt: string,
+): Promise<RawVisionObject[] | null> {
+  const apiKey = process.env.VISION_API_KEY;
+  const baseUrl = process.env.VISION_API_BASE_URL;
+  const model = process.env.VISION_MODEL;
+  if (!apiKey || !baseUrl || !model) return null;
+
+  try {
+    const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.2,
+        max_tokens: 4096,
+        messages: [
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text',
+                text: `${prompt}\nRespond with ONLY a JSON object of the form {"objects":[{"label":"person|helmet|safety_vest|machinery","confidence":0.9,"ymin":0,"xmin":0,"ymax":1000,"xmax":1000}]}. No markdown, no explanation.`,
+              },
+              {
+                type: 'image_url',
+                image_url: { url: `data:image/jpeg;base64,${imgBytes}` },
+              },
+            ],
+          },
+        ],
+      }),
+    });
+
+    if (!response.ok) return null;
+    const data = (await response.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const text = data.choices?.[0]?.message?.content ?? '';
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) return null;
+    const parsed = JSON.parse(jsonMatch[0]) as { objects?: RawVisionObject[] };
+    const objects = (parsed.objects ?? []).filter((obj) =>
+      ['person', 'helmet', 'safety_vest', 'machinery'].includes(obj.label),
+    );
+    return objects.length > 0 || text.includes('"objects"') ? objects : null;
+  } catch {
+    return null;
+  }
 }
 
 function toNormalizedBox(obj: RawVisionObject): BoundingBox {

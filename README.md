@@ -57,6 +57,9 @@ Copy `.env.example` to `.env` and configure:
 | `YOLO_PPE_MODEL_PATH` | Path to custom PPE weights (default `./models/ppe_yolov8m.pt`) |
 | `YOLO_CONFIDENCE` | YOLO confidence threshold |
 | `CORS_ORIGINS` | Allowed CORS origins |
+| `VISION_API_KEY` | Optional fallback vision API key (OpenAI-compatible: Groq, OpenRouter, etc.) |
+| `VISION_API_BASE_URL` | Fallback API base URL, e.g. `https://api.groq.com/openai/v1` |
+| `VISION_MODEL` | Fallback vision model name, e.g. `meta-llama/llama-4-scout-17b-16e-instruct` |
 
 ### 3. Demo Mode
 
